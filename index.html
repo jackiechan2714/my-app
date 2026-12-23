@@ -126,7 +126,7 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <div class="row"><span>Time</span><select id="tod"><option value="0">Day</option><option value="1">Sunset</option><option value="2">Night</option></select></div><div class="row"><span>Graphics</span><select id="gq"><option value="1">High</option><option value="0">Low</option><option value="2">Ultra</option><option value="3">Phone (fastest)</option></select></div>
 <label><input type="checkbox" id="tr" checked> Traffic</label>
 <label><input type="checkbox" id="po" checked> AI police</label>
-<button id="bdev" type="button">Change device</button><button id="b1">Solo</button><button id="b2">Split-screen (2 players)</button><button id="bs">&#128295; Mod shop</button><button id="btut">&#127891; Tutorial</button><button id="bgp">&#127918; Controller settings</button>
+<button id="bmus" type="button">Music: on</button><button id="bdev" type="button">Change device</button><button id="b1">Solo</button><button id="b2">Split-screen (2 players)</button><button id="bs">&#128295; Mod shop</button><button id="btut">&#127891; Tutorial</button><button id="bgp">&#127918; Controller settings</button>
 <p>Online: press Create room and send friends the 6-letter code (or the link), they type it and press Join</p>
 <input type="text" id="un" maxlength="12" placeholder="Your username">
 <div class="row"><span>Role</span><select id="rl"><option value="free">Free play</option><option value="rob">Robber</option><option value="cop">Cop</option></select></div>
@@ -181,7 +181,7 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <p id="lkst"></p><button id="lkx">Close</button></div></div>
 <div id="tut"></div><div id="shop" style="display:none"><div class="card" id="sc2"></div></div>
 <script id="g" type="text/plain">
-const APP_VERSION='1.3.0',SUPABASE_URL='https://ongcgixhxaubmbslbiee.supabase.co',SUPABASE_ANON_KEY='sb_publishable_dzGmVCT3wT0KqqzsG0R_vA_tSJaGBXQ';
+const APP_VERSION='1.4.0',SUPABASE_URL='https://ongcgixhxaubmbslbiee.supabase.co',SUPABASE_ANON_KEY='sb_publishable_dzGmVCT3wT0KqqzsG0R_vA_tSJaGBXQ';
 
 const $=id=>document.getElementById(id),T=THREE,G=9.81,FPS=600,DT=1/FPS;
 const cl=(v,a=-1,b=1)=>Math.max(a,Math.min(b,v));
@@ -830,8 +830,14 @@ function ai(c){
  if(c.rev>0){c.rev-=1/60;i.g=0;i.b=1;i.s=-i.s}
  if(c.dist>300||c.recycle||c.flip>5){const k=c.role;dispose(c);aiCars.splice(aiCars.indexOf(c),1);if(k=='police')polCool=15;else spawnAI(k)}
 }
-function newPlayer(i,t,cop){const s=M.sp,off=i*5,cy=Math.cos(s[2]),sy=Math.sin(s[2]);return mk(t,s[0]-sy*off,s[1]+cy*off,s[2],'player',cop?0xf2f2f2:undefined,i?undefined:MOD,cop)}
-function resetP(o,home){tutEv('reset');players=players.map(p=>{if(o&&p!==o)return p;const y=home?M.sp[2]:Math.atan2(p.fh[2],p.fh[0]);SPY=home?(M.spy!=null?M.spy:null):p.cp[1];const c=mk(p.t,home?M.sp[0]:p.cp[0],home?M.sp[1]:p.cp[2],y,'player',p.cop?0xf2f2f2:undefined,p.md,p.cop);c.cm=p.cm;if(p.lname)setName(c,p.lname);SPY=null;dispose(p);return c})}
+let SPT=0;
+const mySlot=()=>roomNS&&roomNS.me?[roomNS.me,...Object.keys(LM)].sort().indexOf(roomNS.me):0;
+const spawnPos=n=>{const s=M.sp,c=Math.cos(s[2]),d=Math.sin(s[2]),side=(n%2)*4.5,back=Math.floor(n/2)*8;return[s[0]-d*side-c*back,s[1]+c*side-d*back]};
+function unstack(){if(!roomNS||players.length!=1||performance.now()>SPT)return;const p=players[0],near=(x,z)=>Object.values(ghosts).some(g=>g.cp&&Math.hypot(g.cp[0]-x,g.cp[2]-z)<4);
+ if(!Object.keys(ghosts).some(id=>{const g=ghosts[id];return roomNS.me>id&&g.cp&&Math.hypot(g.cp[0]-p.cp[0],g.cp[2]-p.cp[2])<3.5}))return;
+ for(let n=0;n<32;n++){const q=spawnPos(n);if(near(q[0],q[1]))continue;const c=mk(p.t,q[0],q[1],M.sp[2],'player',p.cop?0xf2f2f2:undefined,p.md,p.cop);c.cm=p.cm;if(p.lname)setName(c,p.lname);dispose(p);players=[c];return}}
+function newPlayer(i,t,cop){SPT=performance.now()+6000;const s=M.sp,q=spawnPos(mySlot()+i);return mk(t,q[0],q[1],s[2],'player',cop?0xf2f2f2:undefined,i?undefined:MOD,cop)}
+function resetP(o,home){tutEv('reset');players=players.map(p=>{if(o&&p!==o)return p;const y=home?M.sp[2]:Math.atan2(p.fh[2],p.fh[0]);SPY=home?(M.spy!=null?M.spy:null):p.cp[1];const q=home?spawnPos(mySlot()+players.indexOf(p)):[p.cp[0],p.cp[2]];if(home)SPT=performance.now()+6000;const c=mk(p.t,q[0],q[1],y,'player',p.cop?0xf2f2f2:undefined,p.md,p.cop);c.cm=p.cm;if(p.lname)setName(c,p.lname);SPY=null;dispose(p);return c})}
 function start(split){BK=null;BKG.visible=false;document.body.classList.remove('bike');
  const t0=+$('car').value,t=+$('md').value==4&&!CT[t0].truck?12:t0;for(const c of [...players,...aiCars])dispose(c);players=[];aiCars=[];
  for(const k in ghosts){dispose(ghosts[k])}ghosts={};
@@ -885,7 +891,7 @@ let last=performance.now(),acc=0,fr=0,polCool=0;
 function loop(t){
  requestAnimationFrame(loop);document.body.classList.toggle('drive',!!(BK||players.length)&&!GV);if(GV)return;if(BK){bkLoop(t);return}if(!players.length){if(LOB)lobbyFrame(t);return}
  const d=Math.min(.05,(t-last)/1000);last=t;acc+=d;poll();polCool-=d;if(opt.po&&mode!=2&&polCool<=0&&aiCars.filter(c=>c.role=='police').length<2){polCool=0;syncAI()}
- const sims=[...players,...aiCars];for(const c of sims)frame(c);for(const c of [...aiCars])ai(c);
+ unstack();const sims=[...players,...aiCars];for(const c of sims)frame(c);for(const c of [...aiCars])ai(c);
  let k=0;while(acc>=DT&&k<KM()){for(const c of sims){if(c.role!='player'&&c.dist>260)continue;step(c)}
   for(let i=0;i<sims.length;i++)for(let j=i+1;j<sims.length;j++)carcar2(sims[i],sims[j]);for(const c of players)for(const id in ghosts){const g=ghosts[id];if(g.tx&&g.cp)carcar2(c,g)}acc-=DT;k++}if(k>=KM())acc=0;
  for(const c of sims){dmg(c);if(!isFinite(c.cp[0]+c.cp[1]))resetP()}
@@ -951,6 +957,19 @@ const DN={phone:'Phone',tablet:'Tablet',laptop:'Laptop or computer'};
 function setDev(d){document.body.classList.toggle('touch',d!='laptop');$('gq').value={phone:'3',tablet:'0',laptop:'1'}[d];applyQ();$('bdev').textContent='Device: '+DN[d]+' (change)';$('dev').style.display='none';try{localStorage.setItem('rl_device',d)}catch(e){}}
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>setDev(b.dataset.d));$('bdev').onclick=()=>$('dev').style.display='flex';
 {let d=null;try{d=localStorage.getItem('rl_device')}catch(e){}if(DN[d])setDev(d);else{document.body.classList.toggle('touch',MOB);$('dev').style.display='flex'}}
+let MUS=1,AC=null,MG,MNB,step16=0,nextT=0;try{MUS=localStorage.getItem('rl_music')=='0'?0:1}catch(e){}
+function tone(t,f,len,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f==140)o.frequency.exponentialRampToValueAtTime(45,t+len);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(MG);o.start(t);o.stop(t+len)}
+function musTick(){if(!AC||!MUS||document.hidden)return;if(nextT<AC.currentTime)nextT=AC.currentTime+.05;
+ while(nextT<AC.currentTime+.2){const s=step16%16,root=[45,41,48,43][(step16>>4)%4],hz=n=>440*Math.pow(2,(n-69)/12);
+  if(s%4==0)tone(nextT,140,.18,'sine',.9);if(s%4==2){const n=AC.createBufferSource(),g=AC.createGain();n.buffer=MNB;g.gain.value=.12;n.connect(g);g.connect(MG);n.start(nextT)}
+  if(s%2==0)tone(nextT,hz(root-12+(s%4==2?12:0)),.2,'sawtooth',.18);
+  tone(nextT,hz(root+12+[0,7,12,15,19,15,12,7][(s+(step16>>6))%8]),.1,'square',.045);
+  nextT+=60/118/4;step16++}}
+function musGo(){if(!MUS)return;if(!AC){const X=window.AudioContext||window.webkitAudioContext;if(!X)return;AC=new X;MG=AC.createGain();MG.gain.value=.22;MG.connect(AC.destination);MNB=AC.createBuffer(1,AC.sampleRate*.05,AC.sampleRate);const d=MNB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);setInterval(musTick,50)}if(AC.state!='running')AC.resume()}
+['pointerup','keydown','click'].forEach(ev=>addEventListener(ev,musGo,true));
+document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():musGo()});
+const musLabel=()=>$('bmus').textContent='Music: '+(MUS?'on':'off');musLabel();
+$('bmus').onclick=()=>{MUS^=1;try{localStorage.setItem('rl_music',MUS)}catch(e){}musLabel();if(MUS)musGo();else if(AC)AC.suspend()};
 const SHOWID=MAPS.push({sky:0xbcd0e8,sp:[0,0,0],h(x,z){return 0},col(x,z){return((Math.floor(x/4)+Math.floor(z/4))&1)?[.2,.22,.27]:[.27,.29,.36]},L:[],B:[]})-1;
 let LOB=0,LHOST=false,LM={},LV={},LVn=1,lsig='';const CHL=[];
 function renderChat(){const now=Date.now(),fill=(box,list)=>{box.textContent='';for(const m of list){const d=document.createElement('div'),b=document.createElement('b');b.textContent=m.u+': ';d.appendChild(b);d.appendChild(document.createTextNode(m.t));box.appendChild(d)}};fill($('lmsgs'),CHL.slice(-30));fill($('chat'),roomNS?CHL.filter(m=>now-m.at<9000).slice(-6):[]);$('lmsgs').scrollTop=1e9}
