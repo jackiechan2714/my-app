@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef3f9"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1419">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Crumple 3D">
-<meta name="application-name" content="Crumple 3D"><meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Rev-Line">
+<meta name="application-name" content="Rev-Line"><meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
-<title>Crumple 3D - Soft-Body Car Crash Sandbox</title>
+<title>Rev-Line - Soft-Body Car Crash Sandbox</title>
 <meta name="claude:search" content="A 3D soft-body car crash sandbox inspired by BeamNG. Choose a car and a map, drive deformable vehicles that dent and break, with optional AI traffic and police chases that can be switched off. Has a mod shop, 18 cars, huge maps, 6 camera views, split-screen, solo police and cop-vs-robber chases, and private online rooms joined with a username. Also has a downhill mountain-bike mode on the Dirt Drop trail with jumps, flips, spins, a ragdoll rider that wipes out, checkpoints and a timed run. Keyboard, touch and gamepad controls.">
 <style>
 :root{color-scheme:light dark;--hb:rgba(255,255,255,.9);--hf:#14202e;--ac:#ff7a3c;--ov:rgba(232,239,247,.88);--pn:#ffffff;--ln:rgba(20,32,46,.28)}
@@ -31,7 +31,13 @@ input[type=checkbox]{width:18px;height:18px;padding:0}label{display:flex;gap:8px
 .tc.l{left:calc(env(safe-area-inset-left,0px) + 16px)}.tc.r{right:calc(env(safe-area-inset-right,0px) + 16px)}
 .tc button{width:88px;height:88px;border-radius:50%;border-width:2px;touch-action:none;padding:0}.tc button:active{background:var(--ac);color:#111}
 body:not(.bike) .tc button.bo{display:none}
-.tc{display:none!important}
+body.touch.drive:not(.gp) .tc{display:flex}
+body.touch .tc{bottom:calc(env(safe-area-inset-bottom,0px) + 16px);gap:10px}
+body.touch .tc button{width:70px;height:70px;font-size:24px}
+body.touch.drive:not(.gp) .tc.r{display:grid;grid-template-columns:70px 70px}
+.tc.r [data-k=hb]{grid-column:2;font-size:14px!important}
+body.touch .hint,body.touch #b2{display:none}
+#dev{position:fixed;inset:0;z-index:14000;display:none;align-items:center;justify-content:center;background:rgba(10,14,24,.92)}
 #toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--ac);color:#111;padding:8px 16px;border-radius:20px;display:none;font-weight:700;pointer-events:none}#un{text-transform:none;letter-spacing:0}.card{margin:auto}.card input[type=color]{padding:0;height:34px;width:60px}#room{cursor:pointer}#rooms{display:flex;flex-direction:column;gap:6px;font-size:12px;opacity:.9}textarea{width:100%;height:64px;font-size:11px;background:#111;color:#ddd;border:1px solid #444;border-radius:6px;margin:4px 0}html,body{overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#lobby{position:fixed;inset:0;display:none;pointer-events:none;z-index:9}
 #lobby .lp{pointer-events:auto;width:min(360px,92vw);overflow:auto;background:rgba(12,16,24,.84);backdrop-filter:blur(6px);padding:14px;display:flex;flex-direction:column;gap:6px;color:#eef}
 #lobby h1{margin:0 0 4px;font-size:22px}#lobby p{margin:6px 0 2px;opacity:.75}
@@ -111,15 +117,16 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <div class="top"><button id="mb">&#9776; Menu</button><button id="rst">&#8634; Reset</button><button id="blb" style="display:none">&#127968; Lobby</button><button id="vcb">&#127908; Voice</button><button id="chb">&#128172; Chat</button><button id="cam">&#128247; View</button></div>
 <div class="hint" id="hint"></div>
 <div class="tc l"><button data-k="l">&#9664;</button><button data-k="r">&#9654;</button></div>
-<div class="tc r"><button class="bo" data-k="hb">TRICK</button><button data-k="brk">BRAKE</button><button data-k="gas">GAS</button></div>
-<div id="menu"><div class="card"><h1>Crumple 3D</h1><input type="search" id="qs" placeholder="Search cars and maps  ( / )" autocomplete="off" aria-label="Search cars and maps"><p>Soft-body crash sandbox</p>
+<div class="tc r"><button data-k="hb" aria-label="Handbrake or trick">DRIFT</button><button data-k="brk" aria-label="Brake and reverse">&#9660;</button><button data-k="gas" aria-label="Accelerate">&#9650;</button></div>
+<div id="dev" role="dialog" aria-label="Choose your device"><div class="card"><h1>What are you on?</h1><button data-d="phone">Phone</button><button data-d="tablet">Tablet</button><button data-d="laptop">Laptop or computer</button><p>Everyone can play together, on any device.</p></div></div>
+<div id="menu"><div class="card"><h1>Rev-Line</h1><input type="search" id="qs" placeholder="Search cars and maps  ( / )" autocomplete="off" aria-label="Search cars and maps"><p>Soft-body crash sandbox</p>
 <div class="row"><span>Car</span><select id="car"></select></div>
 <div class="row"><span>Map</span><select id="map"><option value="0">Mountain road (2.4 km)</option><option value="1">Stunt park XL</option><option value="2">Mega city</option><option value="3">Desert highway</option><option value="4">Snow pass</option><option value="5">Mega stunt arena</option><option value="6">Rally forest</option><option value="7">Dirt Drop (bike trail)</option><option value="8">London (river, bridges, ring highway)</option><option value="9">MEGA WORLD (city, stunt, desert, snow + loop highway)</option></select></div>
 <div class="row"><span>Mode</span><select id="md"><option value="0">Free roam</option><option value="1">Flee the police</option><option value="2">Be the police</option><option value="3">Downhill bike (Dirt Drop trail)</option><option value="4">Truck delivery job (ETS2 style)</option><option value="5">Motorbike free ride (any map)</option></select></div>
 <div class="row"><span>Time</span><select id="tod"><option value="0">Day</option><option value="1">Sunset</option><option value="2">Night</option></select></div><div class="row"><span>Graphics</span><select id="gq"><option value="1">High</option><option value="0">Low</option><option value="2">Ultra</option><option value="3">Phone (fastest)</option></select></div>
 <label><input type="checkbox" id="tr" checked> Traffic</label>
 <label><input type="checkbox" id="po" checked> AI police</label>
-<button id="b1">Solo</button><button id="b2">Split-screen (2 players)</button><button id="bs">&#128295; Mod shop</button><button id="btut">&#127891; Tutorial</button><button id="bgp">&#127918; Controller settings</button>
+<button id="bdev" type="button">Change device</button><button id="b1">Solo</button><button id="b2">Split-screen (2 players)</button><button id="bs">&#128295; Mod shop</button><button id="btut">&#127891; Tutorial</button><button id="bgp">&#127918; Controller settings</button>
 <p>Online: press Create room and send friends the 6-letter code (or the link), they type it and press Join</p>
 <input type="text" id="un" maxlength="12" placeholder="Your username">
 <div class="row"><span>Role</span><select id="rl"><option value="free">Free play</option><option value="rob">Robber</option><option value="cop">Cop</option></select></div>
@@ -137,7 +144,7 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <details><summary>Update feed (advanced)</summary><small>Optional web address of a JSON file with new cars and maps, if you are not using a Supabase server.</small><input type="text" id="asf" placeholder="https://example.com/packs.json"><button id="asfb" style="background:#2a313c;color:#fff">Save feed</button></details>
 <button id="uclose" style="background:#2a313c;color:#fff">Close</button></div></div>
 <div id="amod" role="dialog" aria-modal="true" aria-labelledby="at"><div class="ac">
-<div class="abrand"><img src="icon.svg" alt="" width="52" height="52"><div><b style="font-size:18px">Crumple 3D</b><small>Save your garage and join parties</small></div></div>
+<div class="abrand"><img src="icon.svg" alt="" width="52" height="52"><div><b style="font-size:18px">Rev-Line</b><small>Save your garage and join parties</small></div></div>
 <div class="atabs" role="tablist"><button id="atl" role="tab" type="button">Log in</button><button id="ats" role="tab" type="button">Sign up</button></div>
 <h2 id="at">Welcome back</h2>
 <label class="af" id="auw">Username<input type="text" id="au" maxlength="12" placeholder="Your driver name" autocomplete="username"></label>
@@ -174,7 +181,7 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <p id="lkst"></p><button id="lkx">Close</button></div></div>
 <div id="tut"></div><div id="shop" style="display:none"><div class="card" id="sc2"></div></div>
 <script id="g" type="text/plain">
-const APP_VERSION='1.2.0',SUPABASE_URL='https://ongcgixhxaubmbslbiee.supabase.co',SUPABASE_ANON_KEY='sb_publishable_dzGmVCT3wT0KqqzsG0R_vA_tSJaGBXQ';
+const APP_VERSION='1.3.0',SUPABASE_URL='https://ongcgixhxaubmbslbiee.supabase.co',SUPABASE_ANON_KEY='sb_publishable_dzGmVCT3wT0KqqzsG0R_vA_tSJaGBXQ';
 
 const $=id=>document.getElementById(id),T=THREE,G=9.81,FPS=600,DT=1/FPS;
 const cl=(v,a=-1,b=1)=>Math.max(a,Math.min(b,v));
@@ -838,12 +845,14 @@ $('tr').onchange=e=>{opt.tr=e.target.checked?1:0;players.length&&syncAI()};$('po
 function peerRoom(code,host){return new Promise((res,rej)=>{const id='cr3-'+code.toLowerCase(),pr=host?new Peer(id):new Peer(),conns=[];let net=null,done=0;
  const add=c=>{conns.push(c);c.on('data',d=>{if(!net)return;net.recv(d);if(host)conns.forEach(o=>{if(o!==c&&o.open)o.send(d)})});c.on('close',()=>{const i=conns.indexOf(c);if(i>=0)conns.splice(i,1)})};
  const go=()=>{net=netInit(code,m=>conns.forEach(c=>{if(c.open)try{c.send(m)}catch(e){}}),()=>{try{pr.destroy()}catch(e){}});done=1;LHOST=!!host;VC.pr=pr;pr.on('call',vcAnswer);openLobby();toast('Party code: '+code);res()};
+ pr.on('disconnected',()=>{if(!pr.destroyed)setTimeout(()=>{if(!pr.destroyed&&pr.disconnected)pr.reconnect()},1000)});
  pr.on('error',e=>{if(!done)rej(e);else toast('Network: '+e.type)});
  pr.on('open',()=>{if(host){go();pr.on('connection',add)}else{const c=pr.connect(id,{serialization:'json',reliable:true});setTimeout(()=>{if(!done){try{pr.destroy()}catch(e){}rej({type:'peer-unavailable'})}},10000);c.on('open',()=>{add(c);go()})}})})}
 async function online(code,host){
  const st=$('st');myName=$('un').value.trim().slice(0,12);if(!myName){st.textContent='Pick a username first';return}
  st.textContent='Connecting...';
- if(window.Peer){try{await peerRoom(code.toUpperCase(),host);return}catch(e){const t=e&&e.type;if(t=='peer-unavailable'||t=='timeout'){st.textContent='No room with that code';return}if(t=='unavailable-id'){st.textContent='That code is taken, press Create again';return}st.textContent='Online server not reachable, using same-browser mode'}}
+ if(window.Peer){try{await peerRoom(code.toUpperCase(),host);return}catch(e){const t=e&&e.type;if(t=='peer-unavailable'||t=='timeout'){st.textContent='No room with that code';return}if(t=='unavailable-id'){st.textContent='That code is taken, press Create again';return}st.textContent='Could not connect. Check your internet and try again';return}}
+ else{st.textContent='Online play did not load. Reload while connected to the internet';return}
  if(typeof BroadcastChannel=='undefined'){st.textContent='Online is not available here';return}
  try{const ch=new BroadcastChannel('cr3-'+code.toLowerCase()),n=netInit(code.toUpperCase(),m=>{try{ch.postMessage(m)}catch(e){}},()=>ch.close());ch.onmessage=e=>n.recv(e.data);LHOST=!!host;openLobby()}catch(e){st.textContent='Could not join: '+(e&&e.message||e)}
 }
@@ -858,7 +867,7 @@ function poll(){
  const pads=[...(navigator.getGamepads?navigator.getGamepads():[])].filter(Boolean),split=players.length==2;
  const pi=l=>{let g=0,b=0,hb=0,s=0,r=0;for(const p of l){const B=i=>p.buttons[i]?p.buttons[i].value:0;g=Math.max(g,...GB.g.map(B));b=Math.max(b,...GB.br.map(B));hb=Math.max(hb,...GB.hb.map(B));const a=p.axes[GB.ax]||0,m=Math.abs(a);if(m>GB.dz){const v=Math.sign(a)*Math.min(1,(m-GB.dz)/(1-GB.dz)*GB.sens);s+=GB.inv?-v:v}s+=B(15)-B(14);r=Math.max(r,...GB.rs.map(B))}return{g,b,hb,s,r}};
  const a=pi(split?pads.slice(0,1):pads),b2=pi(pads.slice(1,2)),k=x=>x?1:0;let i=players[0].inp;
- i.g=Math.max(a.g,k(KY.ArrowUp||TB.gas||(!split&&KY.KeyW)));i.b=Math.max(a.b,k(KY.ArrowDown||TB.brk||(!split&&KY.KeyS)));i.hb=Math.max(a.hb,k(KY.Space));
+ i.g=Math.max(a.g,k(KY.ArrowUp||TB.gas||(!split&&KY.KeyW)));i.b=Math.max(a.b,k(KY.ArrowDown||TB.brk||(!split&&KY.KeyS)));i.hb=Math.max(a.hb,k(KY.Space||TB.hb));
  i.s=cl(a.s+k(KY.ArrowRight||TB.r||(!split&&KY.KeyD))-k(KY.ArrowLeft||TB.l||(!split&&KY.KeyA)));
  if(split){i=players[1].inp;i.g=Math.max(b2.g,k(KY.KeyW));i.b=Math.max(b2.b,k(KY.KeyS));i.hb=Math.max(b2.hb,k(KY.ShiftLeft));i.s=cl(b2.s+k(KY.KeyD)-k(KY.KeyA))}
  const r=Math.max(a.r,b2.r);if(r&&!rsPrev)resetP();rsPrev=r;padEdges(pads);
@@ -874,7 +883,7 @@ function camUpdate(p,i){const C=cams[i],f=p.fh,tm=performance.now()/1000;C.up.se
  C.position.set(x,y,z);C.lookAt(lx,ly,lz)}
 let last=performance.now(),acc=0,fr=0,polCool=0;
 function loop(t){
- requestAnimationFrame(loop);if(GV)return;if(BK){bkLoop(t);return}if(!players.length){if(LOB)lobbyFrame(t);return}
+ requestAnimationFrame(loop);document.body.classList.toggle('drive',!!(BK||players.length)&&!GV);if(GV)return;if(BK){bkLoop(t);return}if(!players.length){if(LOB)lobbyFrame(t);return}
  const d=Math.min(.05,(t-last)/1000);last=t;acc+=d;poll();polCool-=d;if(opt.po&&mode!=2&&polCool<=0&&aiCars.filter(c=>c.role=='police').length<2){polCool=0;syncAI()}
  const sims=[...players,...aiCars];for(const c of sims)frame(c);for(const c of [...aiCars])ai(c);
  let k=0;while(acc>=DT&&k<KM()){for(const c of sims){if(c.role!='player'&&c.dist>260)continue;step(c)}
@@ -938,6 +947,10 @@ function drawOv(p,i,x,top,w,h){const cam=cams[i],T3=targetsFor(p),v=new T.Vector
  oc.fillStyle='#fff';oc.beginPath();oc.moveTo(cx,cy-8);oc.lineTo(cx-5,cy+6);oc.lineTo(cx+5,cy+6);oc.fill()}
 
 const MOB=matchMedia('(pointer:coarse)').matches||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);if(MOB){$('gq').value='0';applyQ()}
+const DN={phone:'Phone',tablet:'Tablet',laptop:'Laptop or computer'};
+function setDev(d){document.body.classList.toggle('touch',d!='laptop');$('gq').value={phone:'3',tablet:'0',laptop:'1'}[d];applyQ();$('bdev').textContent='Device: '+DN[d]+' (change)';$('dev').style.display='none';try{localStorage.setItem('rl_device',d)}catch(e){}}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>setDev(b.dataset.d));$('bdev').onclick=()=>$('dev').style.display='flex';
+{let d=null;try{d=localStorage.getItem('rl_device')}catch(e){}if(DN[d])setDev(d);else{document.body.classList.toggle('touch',MOB);$('dev').style.display='flex'}}
 const SHOWID=MAPS.push({sky:0xbcd0e8,sp:[0,0,0],h(x,z){return 0},col(x,z){return((Math.floor(x/4)+Math.floor(z/4))&1)?[.2,.22,.27]:[.27,.29,.36]},L:[],B:[]})-1;
 let LOB=0,LHOST=false,LM={},LV={},LVn=1,lsig='';const CHL=[];
 function renderChat(){const now=Date.now(),fill=(box,list)=>{box.textContent='';for(const m of list){const d=document.createElement('div'),b=document.createElement('b');b.textContent=m.u+': ';d.appendChild(b);d.appendChild(document.createTextNode(m.t));box.appendChild(d)}};fill($('lmsgs'),CHL.slice(-30));fill($('chat'),roomNS?CHL.filter(m=>now-m.at<9000).slice(-6):[]);$('lmsgs').scrollTop=1e9}
@@ -976,7 +989,7 @@ function lobbyFrame(t){const tm=t/1000,C=cams[0];R.setScissorTest(false);R.setVi
 $('lcar').onchange=()=>{LTOUCH=1;if($('car').querySelector('option[value="'+$('lcar').value+'"]'))$('car').value=$('lcar').value;lobTick()};
 $('lstart').onclick=()=>{if(LHOST&&roomNS)roomNS.send({go:{map:+$('map').value}});lobStart()};
 $('lleave').onclick=()=>{lobClose(0);leave();LM={};$('menu').style.display='flex'};
-const invite=async()=>{const url=location.href.split('#')[0]+'#'+roomCode.toLowerCase(),txt='Join my Crumple party! Code: '+roomCode;try{if(navigator.share){await navigator.share({title:'Crumple party',text:txt,url});return}}catch(e){}try{await navigator.clipboard.writeText(txt+' '+url);toast('Invite copied')}catch(e){toast(txt)}};
+const invite=async()=>{const url=location.href.split('#')[0]+'#'+roomCode.toLowerCase(),txt='Join my Rev-Line party! Code: '+roomCode;try{if(navigator.share){await navigator.share({title:'Rev-Line party',text:txt,url});return}}catch(e){}try{await navigator.clipboard.writeText(txt+' '+url);toast('Invite copied')}catch(e){toast(txt)}};
 $('lshare').onclick=invite;$('lcopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#'+roomCode.toLowerCase());toast('Link copied')}catch(e){toast('Code: '+roomCode)}};
 setInterval(lobTick,1500);setInterval(renderChat,1500);
 /* ---- return to lobby, voice, accounts ---- */

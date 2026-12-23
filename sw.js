@@ -1,5 +1,5 @@
-/* Crumple 3D service worker. Change CACHE to force every device to re-download everything. */
-const CACHE = 'crumple-v3';
+/* Rev-Line service worker. Change CACHE to force every device to re-download everything. */
+const CACHE = 'revline-v4';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon.svg'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',

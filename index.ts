@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
   const list = [...emails];
 
   const notes: string[] = Array.isArray(upd.notes) ? upd.notes : [];
-  const subject = `Crumple ${upd.version}: ${upd.title}`;
+  const subject = `Rev-Line ${upd.version}: ${upd.title}`;
   let sent = 0, failed = 0;
 
   for (let i = 0; i < list.length; i += 100) {
@@ -59,7 +59,7 @@ Deno.serve(async (req) => {
       const link = `${SB_URL}/functions/v1/unsubscribe?e=${encodeURIComponent(to)}&t=${await sign(to)}`;
       return {
         from: FROM, to: [to], subject,
-        html: `<div style="font-family:system-ui,sans-serif;max-width:520px"><h2>${esc(upd.title)} <small>(v${esc(upd.version)})</small></h2><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><p><a href="${esc(APP_URL)}">Open Crumple 3D</a></p><hr><p style="color:#666;font-size:12px">You are getting this because you asked for update emails. <a href="${esc(link)}">Unsubscribe</a></p></div>`,
+        html: `<div style="font-family:system-ui,sans-serif;max-width:520px"><h2>${esc(upd.title)} <small>(v${esc(upd.version)})</small></h2><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><p><a href="${esc(APP_URL)}">Open Rev-Line</a></p><hr><p style="color:#666;font-size:12px">You are getting this because you asked for update emails. <a href="${esc(link)}">Unsubscribe</a></p></div>`,
         text: `${upd.title} (v${upd.version})\n\n${notes.map((n) => "- " + n).join("\n")}\n\nOpen the game: ${APP_URL}\n\nUnsubscribe: ${link}`,
         headers: { "List-Unsubscribe": `<${link}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
       };
