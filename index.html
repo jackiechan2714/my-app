@@ -4,7 +4,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef3f9"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1419">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Rev-Line">
 <meta name="application-name" content="Rev-Line"><meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-v2-180.png" type="image/png"><link rel="apple-touch-icon" href="icon-v2-180.png">
 <title>Rev-Line - Soft-Body Car Crash Sandbox</title>
 <meta name="claude:search" content="A 3D soft-body car crash sandbox inspired by BeamNG. Choose a car and a map, drive deformable vehicles that dent and break, with optional AI traffic and police chases that can be switched off. Has a mod shop, 18 cars, huge maps, 6 camera views, split-screen, solo police and cop-vs-robber chases, and private online rooms joined with a username. Also has a downhill mountain-bike mode on the Dirt Drop trail with jumps, flips, spins, a ragdoll rider that wipes out, checkpoints and a timed run. Keyboard, touch and gamepad controls.">
 <style>
@@ -150,7 +150,7 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <details><summary>Update feed (advanced)</summary><small>Optional web address of a JSON file with new cars and maps, if you are not using a Supabase server.</small><input type="text" id="asf" placeholder="https://example.com/packs.json"><button id="asfb" style="background:#2a313c;color:#fff">Save feed</button></details>
 <button id="uclose" style="background:#2a313c;color:#fff">Close</button></div></div>
 <div id="amod" role="dialog" aria-modal="true" aria-labelledby="at"><div class="ac">
-<div class="abrand"><img src="icon.svg" alt="" width="52" height="52"><div><b style="font-size:18px">Rev-Line</b><small>Save your garage and join parties</small></div></div>
+<div class="abrand"><img src="icon-v2-180.png" alt="" width="52" height="52"><div><b style="font-size:18px">Rev-Line</b><small>Save your garage and join parties</small></div></div>
 <div class="atabs" role="tablist"><button id="atl" role="tab" type="button">Log in</button><button id="ats" role="tab" type="button">Sign up</button></div>
 <h2 id="at">Welcome back</h2>
 <label class="af" id="auw">Username<input type="text" id="au" maxlength="12" placeholder="Your driver name" autocomplete="username"></label>
@@ -187,7 +187,7 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <p id="lkst"></p><button id="lkx">Close</button></div></div>
 <div id="tut"></div><div id="shop" style="display:none"><div class="card" id="sc2"></div></div>
 <script id="g" type="text/plain">
-const APP_VERSION='1.11.0',SUPABASE_URL='https://ongcgixhxaubmbslbiee.supabase.co',SUPABASE_ANON_KEY='sb_publishable_dzGmVCT3wT0KqqzsG0R_vA_tSJaGBXQ';
+const APP_VERSION='1.13.0',SUPABASE_URL='https://ongcgixhxaubmbslbiee.supabase.co',SUPABASE_ANON_KEY='sb_publishable_dzGmVCT3wT0KqqzsG0R_vA_tSJaGBXQ';
 
 const $=id=>document.getElementById(id),T=THREE,G=9.81,FPS=600,DT=1/FPS;
 const cl=(v,a=-1,b=1)=>Math.max(a,Math.min(b,v));
@@ -1423,7 +1423,7 @@ for(const[k,u]of L){let t=null;try{t=localStorage.getItem('cr3lib-'+k)}catch(e){
 run(document.getElementById('g').textContent)})();
 </script>
 <script>
-(function(){try{var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,0,0,180,180);var l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)};im.src='icon.svg'}catch(e){}
+(function(){try{var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,0,0,180,180);var l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)};im.src='icon-v2-180.png'}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){var reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded)return;reloaded=true;location.reload()});
  addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){
