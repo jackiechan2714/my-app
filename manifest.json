@@ -1,6 +1,6 @@
 {
-  "name": "Crumple 3D",
-  "short_name": "Crumple",
+  "name": "Rev-Line",
+  "short_name": "Rev-Line",
   "description": "Soft-body car crash sandbox with a party lobby, chat, voice and weekly updates.",
   "id": "./index.html",
   "start_url": "./index.html",
