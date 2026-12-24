@@ -116,6 +116,9 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 #wn .ac{width:min(420px,94vw);max-height:88vh;overflow:auto;background:var(--pn);color:var(--hf);border:1px solid var(--ln);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;touch-action:pan-y}
 #wn h2{margin:0}#wn h3{margin:8px 0 2px;font-size:15px}#wn ul{margin:0;padding-left:20px;font-weight:500}#wn button{background:var(--ac);color:#111;border:0;min-height:46px;font-weight:700;border-radius:10px}
 #verbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 44px);z-index:12500;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--hb);color:var(--hf);border:1px solid var(--ln);border-radius:14px;padding:8px 12px;max-width:94vw}
+body.touch .tc{bottom:calc(env(safe-area-inset-bottom,0px) + 64px)!important}
+body.touch #abil{left:12px;right:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 148px)}
+@media (orientation:landscape) and (max-height:500px){body.touch .tc button{width:60px!important;height:60px!important}body.touch.drive:not(.gp) .tc.r{grid-template-columns:60px 60px}body.touch #abil{bottom:calc(env(safe-area-inset-bottom,0px) + 132px)}body.touch #abil button{padding:10px 8px}body.touch #mg{left:190px;transform:none;top:calc(env(safe-area-inset-top,0px) + 46px);font-size:11px;padding:4px 8px}}
 </style></head><body>
 <canvas id="c"></canvas><canvas id="ov" style="position:fixed;left:0;top:0;pointer-events:none"></canvas>
 <div class="hud" id="h0"></div><div class="hud" id="h1" style="display:none"></div>
@@ -188,7 +191,7 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <p id="lkst"></p><button id="lkx">Close</button></div></div>
 <div id="tut"></div><div id="shop" style="display:none"><div class="card" id="sc2"></div></div>
 <script id="g" type="text/plain">
-const APP_VERSION='1.19.0',SUPABASE_URL='https://ongcgixhxaubmbslbiee.supabase.co',SUPABASE_ANON_KEY='sb_publishable_dzGmVCT3wT0KqqzsG0R_vA_tSJaGBXQ';
+const APP_VERSION='1.20.0',SUPABASE_URL='https://ongcgixhxaubmbslbiee.supabase.co',SUPABASE_ANON_KEY='sb_publishable_dzGmVCT3wT0KqqzsG0R_vA_tSJaGBXQ';
 
 const $=id=>document.getElementById(id),T=THREE,G=9.81,FPS=600,DT=1/FPS;
 const cl=(v,a=-1,b=1)=>Math.max(a,Math.min(b,v));
@@ -1096,7 +1099,7 @@ function arClient(S,el,k){if(!AR||AR.k!=k){arClose();arOpen(k)}
 // boost and jump
 const AB={fb:1,fj:1,mb:1,mj:1};try{Object.assign(AB,JSON.parse(localStorage.getItem('rl_ab')))}catch(e){}
 let fuel=3,jcd=0,abT=0;const TBA={};
-const can=a=>{const k=gameKey();if(isBall(k))return true;if(k)return k=='tiles'?a=='j':true;return !!AB[(roomNS?'m':'f')+a]};
+const can=a=>{const k=gameKey();if(isBall(k))return true;if(k)return true;return !!AB[(roomNS?'m':'f')+a]};
 document.querySelectorAll('[data-ab]').forEach(c=>{c.checked=!!AB[c.dataset.ab];c.onchange=()=>{AB[c.dataset.ab]=c.checked?1:0;try{localStorage.setItem('rl_ab',JSON.stringify(AB))}catch(e){}}});
 document.querySelectorAll('#abil button').forEach(b=>{const k=b.dataset.a;b.onpointerdown=e=>{e.preventDefault();TBA[k]=1};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>TBA[k]=0});
 function abTick(t){requestAnimationFrame(abTick);const d=Math.min(.05,(t-abT)/1000);abT=t;const p=players[0],on=p&&!BK&&$('menu').style.display=='none';
@@ -1112,7 +1115,7 @@ const HELP={'Menu buttons':['Car, Map, Mode, Time, Graphics: set up your drive b
 Driving:['Laptop: W gas, S brake and reverse, A and D steer.','Space is handbrake, R resets, C changes camera.','Phone and tablet: use the arrows. DRIFT is the handbrake.'],
 'Boost and jump':['Hold the boost key (B), the BOOST button, or B on a controller. The tank refills when you let go.','Press the jump key (J), the JUMP button, or A on a controller. Change these in Keyboard controls or Controller settings. You must be on the ground.','Turn each on or off in the menu for free roam and for multiplayer. Public games have their own rules.'],
 Tag:['If you are it, ram another car to pass it on.','Stay free the longest to win.'],'King of the hill':['Drive into the yellow ring and stay there.','The ring moves every 30 seconds.'],'Gate rush':['Race to the yellow beacon.','First to 10 wins, or the leader when time runs out.'],
-'Cracking tiles':['Every car that drives onto a tile cracks it. Green, yellow, red, then it breaks.','Three layers. Falling lands you on the one below. Jump works here, boost does not.','Last car still up wins.'],'Knock off':['Ram others over the edge. Boost and jump are on.','Last car on the platform wins.']};
+'Cracking tiles':['Every car that drives onto a tile cracks it. Green, yellow, red, then it breaks.','Three layers. Falling lands you on the one below. Boost and jump both work here.','Last car still up wins.'],'Knock off':['Ram others over the edge. Boost and jump are on.','Last car on the platform wins.']};
 HELP['Bots and teams']=['Pick a minigame, choose free for all or 1v1 to 4v4, then press Start minigame. Bots fill empty places.','In a party, only the host can start it.'];
 for(const k in PG)if(!HELP[PG[k][1]])HELP[PG[k][1]]=[PG[k][2]];
 function newsSet(rows){if(Array.isArray(rows)&&rows.length)HELP["What's new"]=rows.map(r=>'Version '+r.version+': '+r.title+'. '+(r.notes||[]).join('. '))}
