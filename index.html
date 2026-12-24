@@ -42,6 +42,7 @@ body.pub #chb,body.pub #vcb,body.pub #chat{display:none!important}
 #cover{display:none;width:100%;border-radius:12px;column-span:all}
 #abil{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 180px);display:none;gap:10px;z-index:5;touch-action:none}#abil button{min-width:76px;padding:14px 10px;user-select:none}
 #help{position:fixed;inset:0;z-index:14000;display:none;align-items:center;justify-content:center;background:rgba(10,14,24,.92);overflow:auto}
+#keys{position:fixed;inset:0;z-index:14000;display:none;align-items:center;justify-content:center;background:rgba(10,14,24,.92);overflow:auto}
 #dev{position:fixed;inset:0;z-index:14000;display:none;align-items:center;justify-content:center;background:rgba(10,14,24,.92)}
 #toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--ac);color:#111;padding:8px 16px;border-radius:20px;display:none;font-weight:700;pointer-events:none}#un{text-transform:none;letter-spacing:0}.card{margin:auto}.card input[type=color]{padding:0;height:34px;width:60px}#room{cursor:pointer}#rooms{display:flex;flex-direction:column;gap:6px;font-size:12px;opacity:.9}textarea{width:100%;height:64px;font-size:11px;background:#111;color:#ddd;border:1px solid #444;border-radius:6px;margin:4px 0}html,body{overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#lobby{position:fixed;inset:0;display:none;pointer-events:none;z-index:9}
 #lobby .lp{pointer-events:auto;width:min(360px,92vw);overflow:auto;background:rgba(12,16,24,.84);backdrop-filter:blur(6px);padding:14px;display:flex;flex-direction:column;gap:6px;color:#eef}
@@ -124,7 +125,7 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <div class="tc l"><button data-k="l">&#9664;</button><button data-k="r">&#9654;</button></div>
 <div class="tc r"><button data-k="hb" aria-label="Handbrake or trick">DRIFT</button><button data-k="brk" aria-label="Brake and reverse">&#9660;</button><button data-k="gas" aria-label="Accelerate">&#9650;</button></div>
 <div id="dev" role="dialog" aria-label="Choose your device"><div class="card"><h1>What are you on?</h1><button data-d="phone">Phone</button><button data-d="tablet">Tablet</button><button data-d="laptop">Laptop or computer</button><p>Everyone can play together, on any device.</p></div></div>
-<div id="mg"></div><div id="abil"><button type="button" data-a="b">BOOST</button><button type="button" data-a="j">JUMP</button></div><div id="help"><div class="card" id="helpbody"></div></div>
+<div id="mg"></div><div id="abil"><button type="button" data-a="b">BOOST</button><button type="button" data-a="j">JUMP</button></div><div id="keys"><div class="card" id="keysbody"></div></div><div id="help"><div class="card" id="helpbody"></div></div>
 <div id="menu"><div class="card"><img id="cover" alt="Rev-Line: a red sports car at sunset"><h1>Rev-Line</h1><input type="search" id="qs" placeholder="Search cars and maps  ( / )" autocomplete="off" aria-label="Search cars and maps"><p>Soft-body crash sandbox</p>
 <div class="row"><span>Car</span><select id="car"></select></div>
 <div class="row"><span>Map</span><select id="map"><option value="0">Mountain road (2.4 km)</option><option value="1">Stunt park XL</option><option value="2">Mega city</option><option value="3">Desert highway</option><option value="4">Snow pass</option><option value="5">Mega stunt arena</option><option value="6">Rally forest</option><option value="7">Dirt Drop (bike trail)</option><option value="8">London (river, bridges, ring highway)</option><option value="9">MEGA WORLD (city, stunt, desert, snow + loop highway)</option></select></div>
@@ -132,7 +133,7 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <div class="row"><span>Time</span><select id="tod"><option value="0">Day</option><option value="1">Sunset</option><option value="2">Night</option></select></div><div class="row"><span>Graphics</span><select id="gq"><option value="1">High</option><option value="0">Low</option><option value="2">Ultra</option><option value="3">Phone (fastest)</option></select></div>
 <label><input type="checkbox" id="tr" checked> Traffic</label>
 <label><input type="checkbox" id="po" checked> AI police</label>
-<fieldset><legend>Boost and jump</legend><label><input type="checkbox" data-ab="fb"> Boost in free roam</label><br><label><input type="checkbox" data-ab="fj"> Jump in free roam</label><br><label><input type="checkbox" data-ab="mb"> Boost in multiplayer</label><br><label><input type="checkbox" data-ab="mj"> Jump in multiplayer</label></fieldset><button id="bhelp" type="button">How to play</button><div class="mini"></div><button id="bmus" type="button">Music: on</button><button id="bdev" type="button">Change device</button><button id="b1">Solo</button><button id="b2">Split-screen (2 players)</button><button id="bs">&#128295; Mod shop</button><button id="btut">&#127891; Tutorial</button><button id="bgp">&#127918; Controller settings</button>
+<fieldset><legend>Boost and jump</legend><label><input type="checkbox" data-ab="fb"> Boost in free roam</label><br><label><input type="checkbox" data-ab="fj"> Jump in free roam</label><br><label><input type="checkbox" data-ab="mb"> Boost in multiplayer</label><br><label><input type="checkbox" data-ab="mj"> Jump in multiplayer</label></fieldset><button id="bkeys" type="button">&#9000; Keyboard controls</button><button id="bhelp" type="button">How to play</button><div class="mini"></div><button id="bmus" type="button">Music: on</button><button id="bdev" type="button">Change device</button><button id="b1">Solo</button><button id="b2">Split-screen (2 players)</button><button id="bs">&#128295; Mod shop</button><button id="btut">&#127891; Tutorial</button><button id="bgp">&#127918; Controller settings</button>
 <p>Online: press Create room and send friends the 6-letter code (or the link), they type it and press Join</p>
 <input type="text" id="un" maxlength="12" placeholder="Your username">
 <div class="row"><span>Role</span><select id="rl"><option value="free">Free play</option><option value="rob">Robber</option><option value="cop">Cop</option></select></div>
@@ -187,7 +188,7 @@ input[type=search]{text-transform:none;letter-spacing:0;text-align:left;cursor:t
 <p id="lkst"></p><button id="lkx">Close</button></div></div>
 <div id="tut"></div><div id="shop" style="display:none"><div class="card" id="sc2"></div></div>
 <script id="g" type="text/plain">
-const APP_VERSION='1.16.0',SUPABASE_URL='https://ongcgixhxaubmbslbiee.supabase.co',SUPABASE_ANON_KEY='sb_publishable_dzGmVCT3wT0KqqzsG0R_vA_tSJaGBXQ';
+const APP_VERSION='1.19.0',SUPABASE_URL='https://ongcgixhxaubmbslbiee.supabase.co',SUPABASE_ANON_KEY='sb_publishable_dzGmVCT3wT0KqqzsG0R_vA_tSJaGBXQ';
 
 const $=id=>document.getElementById(id),T=THREE,G=9.81,FPS=600,DT=1/FPS;
 const cl=(v,a=-1,b=1)=>Math.max(a,Math.min(b,v));
@@ -777,10 +778,12 @@ function trafCar(){const pool=[];CT.forEach((s,i)=>{if(i!=9&&(!s.truck||Math.ran
 function autoPick(){if(!roomNS||!roomNS.me)return;const ids=[roomNS.me,...Object.keys(LM)].sort(),i=ids.indexOf(roomNS.me),n=ids.length;
  if(MOD.col==null||MOD.auto){MOD.col=new T.Color().setHSL((i/n+.07)%1,.7,.5).getHex();MOD.auto=1}
  if(!LTOUCH){const vals=[...$('lcar').options].map(o=>+o.value),taken=new Set(Object.values(LM).map(m=>m.car));let k=(i*7+3)%vals.length,g=0;while(taken.has(vals[k])&&g++<vals.length)k=(k+1)%vals.length;const v=String(vals[k]);if($('lcar').value!=v){$('lcar').value=v;if($('car').querySelector('option[value="'+v+'"]'))$('car').value=v}}}
-const GBD={g:[7,5],br:[6,4],hb:[0],rs:[3,9],cam:[2],map:[8],horn:[1],ax:0,dz:.12,sens:1,inv:0};
-let GB=Object.assign({},GBD);try{Object.assign(GB,JSON.parse(localStorage.getItem('cr3gb')||'{}'))}catch(e){}
+const GBD={g:[7,5],br:[6,4],hb:[2],rs:[3,9],cam:[12],map:[8],horn:[13],bo:[1],ju:[0],ax:0,dz:.12,sens:1,inv:0};
+let GB=Object.assign({},GBD);try{const st=JSON.parse(localStorage.getItem('cr3gb')||'{}');Object.assign(GB,st);if(!st.ju)for(const[k,old]of[['hb',0],['cam',2],['horn',1]])if(String(GB[k])==String(old))GB[k]=GBD[k]}catch(e){}
+const KBD={gas:'KeyW',brk:'KeyS',left:'KeyA',right:'KeyD',hb:'Space',boost:'KeyB',jump:'KeyJ'};let KB=Object.assign({},KBD);try{Object.assign(KB,JSON.parse(localStorage.getItem('rl_keys')||'{}'))}catch(e){}
+const kn=c=>String(c).replace(/^Key|^Digit/,'').replace(/(Left|Right)$/,' $1')
 const GBN=['A / Cross','B / Circle','X / Square','Y / Triangle','LB / L1','RB / R1','LT / L2','RT / R2','Back / Select','Start','L3','R3','D-pad up','D-pad down','D-pad left','D-pad right'],
-GBA=[['g','Accelerate'],['br','Brake / reverse'],['hb','Handbrake / drift'],['rs','Reset car'],['cam','Change camera'],['map','Open map'],['horn','Horn']],
+GBA=[['g','Accelerate'],['br','Brake / reverse'],['hb','Handbrake / drift'],['rs','Reset car'],['cam','Change camera'],['map','Open map'],['horn','Horn'],['bo','Boost'],['ju','Jump / double jump']],
 bn=i=>GBN[i]||('Button '+i),bl=a=>GB[a].map(bn).join(' + '),padList=()=>[...(navigator.getGamepads?navigator.getGamepads():[])].filter(Boolean),gbSave=()=>{try{localStorage.setItem('cr3gb',JSON.stringify(GB))}catch(e){}};
 let GPE={},GBL=null,GBP=[],TUT=null;
 function togMap(){BIG^=1;tutEv('map')}
@@ -880,8 +883,8 @@ function poll(){
  const pads=[...(navigator.getGamepads?navigator.getGamepads():[])].filter(Boolean),split=players.length==2;
  const pi=l=>{let g=0,b=0,hb=0,s=0,r=0;for(const p of l){const B=i=>p.buttons[i]?p.buttons[i].value:0;g=Math.max(g,...GB.g.map(B));b=Math.max(b,...GB.br.map(B));hb=Math.max(hb,...GB.hb.map(B));const a=p.axes[GB.ax]||0,m=Math.abs(a);if(m>GB.dz){const v=Math.sign(a)*Math.min(1,(m-GB.dz)/(1-GB.dz)*GB.sens);s+=GB.inv?-v:v}s+=B(15)-B(14);r=Math.max(r,...GB.rs.map(B))}return{g,b,hb,s,r}};
  const a=pi(split?pads.slice(0,1):pads),b2=pi(pads.slice(1,2)),k=x=>x?1:0;let i=players[0].inp;
- i.g=Math.max(a.g,k(KY.ArrowUp||TB.gas||(!split&&KY.KeyW)));i.b=Math.max(a.b,k(KY.ArrowDown||TB.brk||(!split&&KY.KeyS)));i.hb=Math.max(a.hb,k(KY.Space||TB.hb));
- i.s=cl(a.s+k(KY.ArrowRight||TB.r||(!split&&KY.KeyD))-k(KY.ArrowLeft||TB.l||(!split&&KY.KeyA)));
+ i.g=Math.max(a.g,k(KY.ArrowUp||TB.gas||(!split&&KY[KB.gas])));i.b=Math.max(a.b,k(KY.ArrowDown||TB.brk||(!split&&KY[KB.brk])));i.hb=Math.max(a.hb,k(KY[KB.hb]||TB.hb));
+ i.s=cl(a.s+k(KY.ArrowRight||TB.r||(!split&&KY[KB.right]))-k(KY.ArrowLeft||TB.l||(!split&&KY[KB.left])));
  if(split){i=players[1].inp;i.g=Math.max(b2.g,k(KY.KeyW));i.b=Math.max(b2.b,k(KY.KeyS));i.hb=Math.max(b2.hb,k(KY.ShiftLeft));i.s=cl(b2.s+k(KY.KeyD)-k(KY.KeyA))}
  const r=Math.max(a.r,b2.r);if(r&&!rsPrev)resetP();rsPrev=r;padEdges(pads);
 }
@@ -1039,7 +1042,7 @@ function startMini(box){const k=box.querySelector('.mk').value,n=+box.querySelec
  if(roomNS&&!LHOST){toast('Only the party host can start a minigame');return}if(pubKey()){toast('Leave the public game first');return}
  SIZE=n;MGS=null;arClose();$('map').value='1';$('md').value='0';$('rl').value='free';opt.tr=opt.po=0;
  if(roomNS){const c=$('car').value;$('lcar').value=c[0]=='b'?'0':c;lobStart()}else{myName=$('un').value.trim().slice(0,12)||'You';$('b1').click()}
- LG=k;$('menu').style.display='none';toast(PG[k][2])}
+ LG=k;$('menu').style.display='none';toast(PG[k][2]+(can('b')?'. Boost: hold '+(document.body.classList.contains('touch')?'the BOOST button':kn(KB.boost)+' key, or '+bl('bo')+' on a controller'):'')+(can('j')?'. Jump: '+(document.body.classList.contains('touch')?'JUMP button':kn(KB.jump)+' key, or '+bl('ju')+' on a controller'):''))}
 document.querySelectorAll('.mini').forEach(box=>{box.innerHTML='<p>Minigames with bots (works offline and in your party)</p><select class="mk" aria-label="Minigame">'+Object.keys(PG).map(k=>'<option value="'+k+'">'+PG[k][1]+'</option>').join('')+'</select> <select class="mt" aria-label="Teams"><option value="0">Free for all</option><option value="1">1 v 1</option><option value="2">2 v 2</option><option value="3">3 v 3</option><option value="4">4 v 4</option></select> <button type="button">Start minigame</button>';box.querySelector('button').onclick=()=>startMini(box)});
 ['b1','lleave'].forEach(i=>$(i).addEventListener('click',()=>LG=''));
 setInterval(mgTick,100);
@@ -1098,15 +1101,16 @@ document.querySelectorAll('[data-ab]').forEach(c=>{c.checked=!!AB[c.dataset.ab];
 document.querySelectorAll('#abil button').forEach(b=>{const k=b.dataset.a;b.onpointerdown=e=>{e.preventDefault();TBA[k]=1};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>TBA[k]=0});
 function abTick(t){requestAnimationFrame(abTick);const d=Math.min(.05,(t-abT)/1000);abT=t;const p=players[0],on=p&&!BK&&$('menu').style.display=='none';
  $('abil').style.display=on&&(can('b')||can('j'))?'flex':'none';if(!on)return;
- const bb=$('abil').children[0],bj=$('abil').children[1];bb.hidden=!can('b');bj.hidden=!can('j');bb.textContent='BOOST '+Math.round(fuel/3*100)+'%';
+ const bb=$('abil').children[0],bj=$('abil').children[1];bb.hidden=!can('b');bj.hidden=!can('j');
  const gp=[...(navigator.getGamepads?navigator.getGamepads():[])].find(Boolean),pr=i=>gp&&gp.buttons[i]&&gp.buttons[i].pressed;jcd-=d;
- if(can('b')&&fuel>0&&(KY.KeyB||TBA.b||pr(1))){fuel-=d;for(const n of p.N){n.px-=p.fh[0]*16*d*DT;n.pz-=p.fh[2]*16*d*DT}}else if(!isBall(gameKey())&&!(KY.KeyB||TBA.b||pr(1)))fuel=Math.min(3,fuel+d*.6);
- const jp=can('j')&&!!(KY.KeyJ||TBA.j||pr(2));if(jp&&!jprev)jump(p,!!(KY.KeyW||KY.ArrowUp||TB.gas||pr(7)));jprev=jp}
+ const tag=(key,pad)=>gp?' ('+pad+')':document.body.classList.contains('touch')?'':' ('+key+' key)';bj.textContent='JUMP'+tag(kn(KB.jump),bl('ju'));bb.textContent='BOOST '+Math.round(fuel/3*100)+'%'+tag(kn(KB.boost),bl('bo'));bb.title='Boost: hold it down';bj.title='Jump: press twice to double jump';
+ if(can('b')&&fuel>0&&(KY[KB.boost]||TBA.b||GB.bo.some(pr))){fuel-=d;for(const n of p.N){n.px-=p.fh[0]*16*d*DT;n.pz-=p.fh[2]*16*d*DT}}else if(!isBall(gameKey())&&!(KY[KB.boost]||TBA.b||GB.bo.some(pr)))fuel=Math.min(3,fuel+d*.6);
+ const jp=can('j')&&!!(KY[KB.jump]||TBA.j||GB.ju.some(pr));if(jp&&!jprev)jump(p,!!(KY[KB.gas]||KY.ArrowUp||TB.gas||GB.g.some(pr)));jprev=jp}
 requestAnimationFrame(abTick);
 // tutorials
 const HELP={'Menu buttons':['Car, Map, Mode, Time, Graphics: set up your drive before starting.','Solo starts alone. Split-screen is two players on one computer.','Mod shop upgrades your car. Controller settings sets up a gamepad. Tutorial is the driving lesson.','Create party lobby makes a code. Friends type it and press Join. No-server pairing is the backup way.','Public minigames join strangers. Updates shows news. Music and Change device do what they say.'],
 Driving:['Laptop: W gas, S brake and reverse, A and D steer.','Space is handbrake, R resets, C changes camera.','Phone and tablet: use the arrows. DRIFT is the handbrake.'],
-'Boost and jump':['Hold B, the BOOST button, or B on a controller. The tank refills when you let go.','Press J, the JUMP button, or X on a controller. You must be on the ground.','Turn each on or off in the menu for free roam and for multiplayer. Public games have their own rules.'],
+'Boost and jump':['Hold the boost key (B), the BOOST button, or B on a controller. The tank refills when you let go.','Press the jump key (J), the JUMP button, or A on a controller. Change these in Keyboard controls or Controller settings. You must be on the ground.','Turn each on or off in the menu for free roam and for multiplayer. Public games have their own rules.'],
 Tag:['If you are it, ram another car to pass it on.','Stay free the longest to win.'],'King of the hill':['Drive into the yellow ring and stay there.','The ring moves every 30 seconds.'],'Gate rush':['Race to the yellow beacon.','First to 10 wins, or the leader when time runs out.'],
 'Cracking tiles':['Every car that drives onto a tile cracks it. Green, yellow, red, then it breaks.','Three layers. Falling lands you on the one below. Jump works here, boost does not.','Last car still up wins.'],'Knock off':['Ram others over the edge. Boost and jump are on.','Last car on the platform wins.']};
 HELP['Bots and teams']=['Pick a minigame, choose free for all or 1v1 to 4v4, then press Start minigame. Bots fill empty places.','In a party, only the host can start it.'];
@@ -1172,6 +1176,15 @@ function jump(p,fwd){const ground=p.cp[1]-gh(p.cp[0],p.cp[2],p.cp[1])<1.7;if(gro
  for(const n of p.N){let vx=0,vy=flip?4:7,vz=0;const fall=(n.y-n.py)/DT;if(fall<0)vy-=fall;
   if(flip){const a=(n.x-mid[0])*f[0]+(n.z-mid[2])*f[2],h=n.y-mid[1],w=7.5,along=5+w*h;vx=f[0]*along;vz=f[2]*along;vy-=w*a}
   n.px-=vx*DT;n.py-=vy*DT;n.pz-=vz*DT}}
+let kbWait=null;const KBL={gas:'Accelerate',brk:'Brake / reverse',left:'Steer left',right:'Steer right',hb:'Handbrake / drift',boost:'Boost',jump:'Jump / double jump'};
+function kbDraw(msg){const box=$('keysbody');box.textContent='';const add=(t,x)=>{const e=document.createElement(t);e.textContent=x;box.append(e);return e};add('h2','Keyboard controls');
+ for(const a in KBL){const b=add('button',KBL[a]+': '+(kbWait==a?'press a key...':kn(KB[a])));b.type='button';b.onclick=()=>{kbWait=a;b.blur();kbDraw('Esc cancels')}}
+ add('p',msg||'Arrow keys always steer and drive. R resets, C changes camera, M opens the map.');
+ const def=add('button','Restore defaults');def.type='button';def.onclick=()=>{KB=Object.assign({},KBD);kbSave();kbDraw()};const x=add('button','Done');x.type='button';x.onclick=()=>{kbWait=null;$('keys').style.display='none'}}
+const kbSave=()=>{try{localStorage.setItem('rl_keys',JSON.stringify(KB))}catch(e){}};
+addEventListener('keydown',e=>{if(!kbWait)return;e.preventDefault();e.stopImmediatePropagation();const c=e.code,a=kbWait;if(c=='Escape'){kbWait=null;kbDraw();return}if(/^(KeyR|KeyC|KeyM|Arrow)/.test(c)){kbDraw('That key is already used. Pick another.');return}
+ for(const o in KB)if(KB[o]==c)KB[o]=KB[a];KB[a]=c;kbWait=null;kbSave();kbDraw('Saved.')},true);
+$('bkeys').onclick=()=>{kbWait=null;kbDraw();$('keys').style.display='flex'};
 const SHOWID=MAPS.push({sky:0xbcd0e8,sp:[0,0,0],h(x,z){return 0},col(x,z){return((Math.floor(x/4)+Math.floor(z/4))&1)?[.2,.22,.27]:[.27,.29,.36]},L:[],B:[]})-1;
 let LOB=0,LHOST=false,LM={},LV={},LVn=1,lsig='';const CHL=[];
 function renderChat(){const now=Date.now(),fill=(box,list)=>{box.textContent='';for(const m of list){const d=document.createElement('div'),b=document.createElement('b');b.textContent=m.u+': ';d.appendChild(b);d.appendChild(document.createTextNode(m.t));box.appendChild(d)}};fill($('lmsgs'),CHL.slice(-30));fill($('chat'),roomNS?CHL.filter(m=>now-m.at<9000).slice(-6):[]);$('lmsgs').scrollTop=1e9}

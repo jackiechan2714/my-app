@@ -1,5 +1,5 @@
 /* Rev-Line service worker. Change CACHE to force every device to re-download everything. */
-const CACHE = 'revline-v17';
+const CACHE = 'revline-v20';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon-v2-180.png', 'icon-v2-512.png'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
